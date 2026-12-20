@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Dashboard — Pabitra Swain</title>
+  <meta name="description" content="Dashboard for managing the projects, testimonials, skills and timeline on Pabitra Swain's portfolio.">
+  <meta name="author" content="Pabitra Swain">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070b1f">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <h1>Dashboard</h1>
+          <small>Portfolio Manager</small>
+        </div>
+      </div>
+
+      <div class="nav-label">Overview</div>
+      <a class="active" data-view="overview">
+        <span class="ico">◈</span> Dashboard
+      </a>
+      <a data-view="analytics">
+        <span class="ico">◔</span> Analytics
+      </a>
+
+      <div class="nav-label">Content</div>
+      <a data-view="projects">
+        <span class="ico">▤</span> Projects <span class="badge" id="badgeProjects">7</span>
+      </a>
+      <a data-view="testimonials">
+        <span class="ico">❝</span> Testimonials <span class="badge" id="badgeTestimonials">6</span>
+      </a>
+      <a data-view="skills">
+        <span class="ico">▰</span> Skills
+      </a>
+      <a data-view="experience">
+        <span class="ico">◷</span> Experience
+      </a>
+
+      <div class="nav-label">Configuration</div>
+      <a data-view="profile">
+        <span class="ico">◉</span> Profile
+      </a>
+      <a data-view="settings">
+        <span class="ico">⚙</span> Settings
+      </a>
+      <a data-view="messages">
+        <span class="ico">✉</span> Messages <span class="badge" id="badgeMessages" style="background:rgba(255,92,124,.16);color:var(--red)">3</span>
+      </a>
+
+      <div class="side-footer">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span>
+          <span>All systems operational</span>
+        </div>
+        <div>v1.0.0 · Pabitra Swain</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+      <!-- topbar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+          <div class="page-title">
+            <h2 id="pageTitle">Dashboard Overview</h2>
+            <p id="pageSub">Welcome back, Pabitra. Here's what's happening today.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
+          <button class="icon-btn" aria-label="Notifications" title="Notifications">🔔</button>
+          <button class="btn btn-primary" id="quickAddBtn"><i>＋</i> <span>Quick Add</span></button>
+          <div class="avatar" title="Pabitra Swain">PS</div>
+        </div>
+      </div>
+
+      <!-- ==================== OVERVIEW VIEW ==================== -->
+      <section class="view active" id="view-overview">
+        <!-- stats -->
+        <div class="stats">
+          <div class="stat s1">
+            <div class="top">
+              <div class="s-ico">▤</div>
+              <span class="delta up">+2</span>
+            </div>
+            <h3 id="statProjects">7</h3>
+            <p>Total Projects</p>
+          </div>
+          <div class="stat s2">
+            <div class="top">
+              <div class="s-ico">❝</div>
+              <span class="delta up">+1</span>
+            </div>
+            <h3 id="statTestimonials">6</h3>
+            <p>Testimonials</p>
+          </div>
+          <div class="stat s3">
+            <div class="top">
+              <div class="s-ico">◉</div>
+              <span class="delta up">+124</span>
+            </div>
+            <h3>2,847</h3>
+            <p>Visitors (30d)</p>
+          </div>
+          <div class="stat s4">
+            <div class="top">
+              <div class="s-ico">⚡</div>
+              <span class="delta up">98%</span>
+            </div>
+            <h3>98 / 100</h3>
+            <p>Performance Score</p>
+          </div>
+        </div>
+
+        <!-- projects table -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Recent Projects</h3>
+              <p>Manage and update your portfolio projects.</p>
+            </div>
+            <div class="actions">
+              <div class="search">
+                <span>⌕</span>
+                <input type="text" placeholder="Search projects…" id="searchProjects">
+              </div>
+              <button class="btn btn-primary" onclick="openProjectModal()">＋ New Project</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs" style="margin-bottom:16px" id="projectFilterTabs">
+            <button class="on" data-f="all">All</button>
+            <button data-f="web">Website</button>
+            <button data-f="ui">UI/UX</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectTableBody">
+                <!-- rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- recent testimonials + skills overview -->
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:22px" class="overview-bottom">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <div>
+                <h3>Recent Testimonials</h3>
+                <p>Latest feedback from clients.</p>
+              </div>
+              <button class="btn btn-sm" onclick="switchView('testimonials')">View all</button>
+            </div>
+            <div id="recentTestimonials"></div>
+          </div>
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <div>
+                <h3>Skills Overview</h3>
+                <p>Animated progress bars on site.</p>
+              </div>
+              <button class="btn btn-sm" onclick="switchView('skills')">Edit</button>
+            </div>
+            <div id="skillsOverview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ANALYTICS VIEW ==================== -->
+      <section class="view" id="view-analytics">
+        <div class="stats">
+          <div class="stat s1">
+            <div class="top"><div class="s-ico">◔</div><span class="delta up">+18%</span></div>
+            <h3>12.4k</h3>
+            <p>Page Views</p>
+          </div>
+          <div class="stat s2">
+            <div class="top"><div class="s-ico">◉</div><span class="delta up">+9%</span></div>
+            <h3>3,201</h3>
+            <p>Unique Visitors</p>
+          </div>
+          <div class="stat s3">
+            <div class="top"><div class="s-ico">⏱</div><span class="delta up">+12s</span></div>
+            <h3>2m 34s</h3>
+            <p>Avg. Session</p>
+          </div>
+          <div class="stat s4">
+            <div class="top"><div class="s-ico">↩</div><span class="delta down">-2%</span></div>
+            <h3>42%</h3>
+            <p>Bounce Rate</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Traffic Sources</h3>
+              <p>Where your visitors come from (last 30 days).</p>
+            </div>
+          </div>
+          <div id="trafficChart" style="display:flex;flex-direction:column;gap:14px"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Top Pages</h3>
+              <p>Most visited pages on your portfolio.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Page</th><th>Views</th><th>Avg. Time</th><th>Bounce</th></tr>
+              </thead>
+              <tbody id="topPagesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROJECTS VIEW ==================== -->
+      <section class="view" id="view-projects">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>All Projects</h3>
+              <p>Add, edit, or remove projects shown in the gallery.</p>
+            </div>
+            <div class="actions">
+              <div class="search">
+                <span>⌕</span>
+                <input type="text" placeholder="Search projects…" id="searchProjects2">
+              </div>
+              <button class="btn btn-primary" onclick="openProjectModal()">＋ New Project</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs" style="margin-bottom:16px" id="projectFilterTabs2">
+            <button class="on" data-f="all">All</button>
+            <button data-f="web">Website</button>
+            <button data-f="ui">UI/UX</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectTableBody2"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TESTIMONIALS VIEW ==================== -->
+      <section class="view" id="view-testimonials">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Manage Testimonials</h3>
+              <p>These appear in the carousel on your site.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openTestimonialModal()">＋ New Testimonial</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quote</th>
+                  <th>Author</th>
+                  <th>Rating</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="testimonialTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SKILLS VIEW ==================== -->
+      <section class="view" id="view-skills">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Skills & Proficiency</h3>
+              <p>Adjust the progress bars displayed on your site.</p>
+            </div>
+            <button class="btn btn-primary" onclick="saveSkills()">💾 Save Changes</button>
+          </div>
+          <div id="skillsEditor"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Technology Tags</h3>
+              <p>Pill-shaped tags shown in the skills section.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tags (comma separated)</label>
+            <textarea id="tagsInput" rows="2">Liquid Glass UI, Bento Grid UI, Spatial UI Design, Claymorphism, Neomorphism, Glassmorphism, Skeuomorphism, minimalism, maximalism, Brutalism</textarea>
+          </div>
+          <div class="btns" style="margin-top:12px">
+            <button class="btn btn-primary btn-sm" onclick="saveTags()">Update Tags</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== EXPERIENCE VIEW ==================== -->
+      <section class="view" id="view-experience">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Experience & Education Timeline</h3>
+              <p>Items shown in the timeline section.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openExperienceModal()">＋ Add Item</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Title</th><th>Period</th><th>Type</th><th style="text-align:right">Actions</th></tr>
+              </thead>
+              <tbody id="experienceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROFILE VIEW ==================== -->
+      <section class="view" id="view-profile">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Profile Information</h3>
+              <p>Personal details shown across the website.</p>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Full Name</label>
+              <input id="profName" value="Pabitra Swain">
+            </div>
+            <div class="field">
+              <label>Role / Tagline</label>
+              <input id="profRole" value="Frontend Development">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="profEmail" value="ipsmnd3979@gmail.com">
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input id="profPhone" value="+9 7609050022">
+            </div>
+            <div class="field full">
+              <label>Bio / About</label>
+              <textarea id="profBio" rows="3">I bridge the gap between aesthetic design and robust functionality. With 3.5+ years of experience in full-stack web development, I transform complex ideas into intuitive, high-performance digital experiences.</textarea>
+            </div>
+            <div class="field">
+              <label>Years of Experience</label>
+              <input id="profYears" value="3.5">
+            </div>
+            <div class="field">
+              <label>Projects Completed</label>
+              <input id="profProjects" value="10">
+            </div>
+            <div class="field full">
+              <label>Social Links (comma separated)</label>
+              <input id="profSocial" value="Facebook, Instagram, LinkedIn, Twitter">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MESSAGES VIEW ==================== -->
+      <section class="view" id="view-messages">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Contact Messages</h3>
+              <p>Messages submitted through the contact form.</p>
+            </div>
+            <button class="btn btn-sm" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="messagesList" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SETTINGS VIEW ==================== -->
+      <section class="view" id="view-settings">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Settings</h3>
+              <p>Configure how the site behaves.</p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Dark Theme</h4>
+              <p>Toggle between dark and light mode for the live site.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingTheme" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Project Filter Tabs</h4>
+              <p>Show the All / Website / UI-UX filter buttons in the projects section.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingFilters" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Testimonials Carousel</h4>
+              <p>Auto-advance testimonials every 4.5 seconds.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingCarousel" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Available for Work Badge</h4>
+              <p>Show the green pulsing status badge in the hero.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingAvailable" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Starfield Background</h4>
+              <p>Animated canvas stars behind the content.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingStars" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="info">
+              <h4>Reset Demo Data</h4>
+              <p>Restore projects, testimonials and skills to their defaults.</p>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="resetData()">Reset all data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div class="modal" id="projectModal">
+    <div class="modal-card scroll-thin">
+      <div class="modal-head">
+        <div>
+          <h3 id="projectModalTitle">New Project</h3>
+          <p>Fill in the details for the portfolio gallery.</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('projectModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Project Title</label>
+          <input id="pmTitle" placeholder="e.g. Travel io">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="pmCategory">
+            <option value="web">Website</option>
+            <option value="ui">UI/UX</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kind / Tag</label>
+          <input id="pmKind" placeholder="e.g. Website Design">
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea id="pmDesc" rows="2" placeholder="Short description shown in the gallery caption."></textarea>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="pmStatus">
+            <option value="live">Live</option>
+            <option value="draft">Draft</option>
+            <option value="featured">Featured</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input id="pmDate" type="date">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('projectModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TESTIMONIAL MODAL ==================== -->
+  <div class="modal" id="testimonialModal">
+    <div class="modal-card scroll-thin">
+      <div class="modal-head">
+        <div>
+          <h3 id="testimonialModalTitle">New Testimonial</h3>
+          <p>Add a client review to the carousel.</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('testimonialModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Quote</label>
+          <textarea id="tmQuote" rows="3" placeholder="What did the client say?"></textarea>
+        </div>
+        <div class="field">
+          <label>Author Name</label>
+          <input id="tmAuthor" placeholder="e.g. Anita Rao">
+        </div>
+        <div class="field">
+          <label>Author Title</label>
+          <input id="tmTitle" placeholder="e.g. Verified Client">
+        </div>
+        <div class="field">
+          <label>Rating (1–5)</label>
+          <select id="tmRating">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('testimonialModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTestimonial()">Save Testimonial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXPERIENCE MODAL ==================== -->
+  <div class="modal" id="experienceModal">
+    <div class="modal-card scroll-thin">
+      <div class="modal-head">
+        <div>
+          <h3 id="experienceModalTitle">Add Timeline Item</h3>
+          <p>Shown in the experience or education column.</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('experienceModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Title / Company</label>
+          <input id="emTitle" placeholder="e.g. Freshina">
+        </div>
+        <div class="field">
+          <label>Period</label>
+          <input id="emPeriod" placeholder="e.g. Jun 2022 – Now">
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select id="emType">
+            <option value="career">Career</option>
+            <option value="education">Education</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea id="emDesc" rows="2" placeholder="What did you do / learn?"></textarea>
+        </div>
+        <div class="field full">
+          <label>Tag</label>
+          <input id="emTag" placeholder="e.g. UI/UX DESIGN">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('experienceModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveExperience()">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast"><span class="dot"></span><span id="toastMsg">Saved!</span></div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
